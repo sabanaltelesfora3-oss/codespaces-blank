@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PinkSync | School Organization Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">Pink<span>Sync.</span></h2>
+
+        <p class="tagline">SCHOOL ORGANIZATION HUB</p>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">
+                ♡ Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="calendar">
+                ▦ School Calendar
+            </button>
+
+            <button class="nav-btn" data-page="events">
+                ＋ Create Event
+            </button>
+
+            <button class="nav-btn" data-page="organizations">
+                ♧ Organizations
+            </button>
+
+            <button class="nav-btn" data-page="chat">
+                ✉ Organization Chat
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Stay connected. ♡</p>
+            <small>PinkSync Version 1.0</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="small-text">
+                    SCHOOL EVENT MANAGEMENT
+                </p>
+
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+
+            <div class="profile">
+                ♡ Student Officer
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-card">
+
+                <div>
+                    <p>WELCOME TO PINKSYNC ♡</p>
+
+                    <h2>Let's make school activities organized!</h2>
+
+                    <span>
+                        Your central hub for school events,
+                        organizations, and communication.
+                    </span>
+                </div>
+
+                <div class="heart">♡</div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <span>📅</span>
+                    <h2 id="event-count">0</h2>
+                    <p>Total Events</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>🏫</span>
+                    <h2>3</h2>
+                    <p>Organizations</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>💬</span>
+                    <h2>3</h2>
+                    <p>Organization Chats</p>
+                </div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="section-heading">
+
+                    <h2>Upcoming Events ♡</h2>
+
+                    <button class="pink-button"
+                        onclick="showPage('events')">
+                        + Add Event
+                    </button>
+
+                </div>
+
+                <div id="dashboard-events" class="event-list"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SCHOOL CALENDAR -->
+
+        <section id="calendar" class="page">
+
+            <div class="content-card">
+
+                <h2>School Event Calendar ♡</h2>
+
+                <p class="muted">
+                    Explore activities from all school organizations.
+                </p>
+
+                <label for="calendar-filter">
+                    Filter by Organization
+                </label>
+
+                <select id="calendar-filter">
+
+                    <option value="All">All Organizations</option>
+
+                    <option value="SSLG">SSLG</option>
+
+                    <option value="YES-O">YES-O</option>
+
+                    <option value="BKD">BKD</option>
+
+                </select>
+
+                <div id="calendar-events" class="event-list"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CREATE EVENT -->
+
+        <section id="events" class="page">
+
+            <div class="content-card">
+
+                <h2>Create a School Event ♡</h2>
+
+                <p class="muted">
+                    Schedule an activity for your organization.
+                </p>
+
+
+                <form id="event-form">
+
+                    <label for="event-name">
+                        Event Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="event-name"
+                        placeholder="Enter event name"
+                        maxlength="100"
+                        required
+                    >
+
+
+                    <label for="organization">
+                        Organization
+                    </label>
+
+                    <select id="organization" required>
+
+                        <option value="">
+                            Select organization
+                        </option>
+
+                        <option value="SSLG">SSLG</option>
+
+                        <option value="YES-O">YES-O</option>
+
+                        <option value="BKD">BKD</option>
+
+                    </select>
+
+
+                    <label for="event-date">
+                        Event Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="event-date"
+                        required
+                    >
+
+
+                    <label for="event-time">
+                        Event Time
+                    </label>
+
+                    <input
+                        type="time"
+                        id="event-time"
+                        required
+                    >
+
+
+                    <label for="event-location">
+                        Event Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="event-location"
+                        placeholder="Enter location"
+                        maxlength="100"
+                        required
+                    >
+
+
+                    <label for="event-description">
+                        Event Description
+                    </label>
+
+                    <textarea
+                        id="event-description"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Describe the activity..."
+                    ></textarea>
+
+
+                    <button type="submit"
+                        class="pink-button full-button">
+                        ♡ Publish Event
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ORGANIZATIONS -->
+
+        <section id="organizations" class="page">
+
+            <div class="content-card">
+
+                <h2>Our Organizations ♡</h2>
+
+                <p class="muted">
+                    Meet the organizations coordinating
+                    our school's activities.
+                </p>
+
+
+                <div class="organization-list">
+
+                    <div class="organization-card">
+                        <div class="org-icon">♛</div>
+
+                        <div>
+                            <h3>SSLG</h3>
+
+                            <p>
+                                Supreme Secondary Learner Government
+                            </p>
+
+                            <button class="text-button"
+                                onclick="openOrganizationChat('SSLG')">
+                                Open SSLG Chat →
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="organization-card">
+                        <div class="org-icon">🌱</div>
+
+                        <div>
+                            <h3>YES-O</h3>
+
+                            <p>
+                                Youth for Environment in Schools Organization
+                            </p>
+
+                            <button class="text-button"
+                                onclick="openOrganizationChat('YES-O')">
+                                Open YES-O Chat →
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="organization-card">
+                        <div class="org-icon">♡</div>
+
+                        <div>
+                            <h3>BKD</h3>
+
+                            <p>
+                                Barkada Kontra Droga
+                            </p>
+
+                            <button class="text-button"
+                                onclick="openOrganizationChat('BKD')">
+                                Open BKD Chat →
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ORGANIZATION CHAT -->
+
+        <section id="chat" class="page">
+
+            <div class="content-card">
+
+                <h2>Organization Chat ♡</h2>
+
+                <p class="muted">
+                    Select an organization to view its chat room.
+                </p>
+
+
+                <label for="chat-room">
+                    Select Chat Room
+                </label>
+
+                <select id="chat-room">
+
+                    <option value="SSLG">SSLG Chat</option>
+
+                    <option value="YES-O">YES-O Chat</option>
+
+                    <option value="BKD">BKD Chat</option>
+
+                </select>
+
+
+                <div id="chat-messages"
+                    class="chat-messages">
+                </div>
+
+
+                <form id="chat-form" class="chat-form">
+
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="Write a message..."
+                        maxlength="500"
+                        required
+                    >
+
+                    <button type="submit" class="pink-button">
+                        Send ♡
+                    </button>
+
+                </form>
+
+                <p class="muted small-note">
+                    Prototype chat: messages are saved
+                    locally in this browser.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            Made with ♡ by PinkSync
+            <br>
+            School Organization Hub
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
